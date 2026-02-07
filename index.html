@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORASOL MAROC - Leader Forage & Fondations Spéciales Casablanca</title>
+    <meta name="description" content="FORASOL MAROC - Leader national en forage, fondations spéciales, investigation et traitement des sols. Casablanca, Maroc.">
+    <meta property="og:title" content="FORASOL MAROC - Leader Forage & Fondations">
+    <meta property="og:description" content="Expert en travaux de forage, pompage et fondations spéciales au Maroc">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1581094794329-c8112a89af12">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    
+    <style>
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        .glass-morphism { 
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 0%;
+            background: linear-gradient(to bottom, #1E3A8A, #F59E0B);
+            z-index: 9999;
+            transition: height 0.3s ease;
+        }
+        .hero-slide { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            opacity: 0; 
+            transition: opacity 1s ease-in-out;
+        }
+        .hero-slide.active { opacity: 1; }
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (max-width: 480px) {
+            .masonry-grid { column-count: 1; }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .bounce-arrow {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="font-inter antialiased bg-gray-50">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-3">
+                    <img src="capture_140.png" alt="FORASOL MAROC Logo" class="h-10 w-auto">
+                    <span class="font-montserrat font-bold text-xl text-white">FORASOL MAROC</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#accueil" class="text-white hover:text-orange-500 transition-colors">Accueil</a>
+                    <a href="#profil" class="text-white hover:text-orange-500 transition-colors">Profil</a>
+                    <a href="#projets" class="text-white hover:text-orange-500 transition-colors">Projets</a>
+                    <a href="#services" class="text-white hover:text-orange-500 transition-colors">Services</a>
+                    <a href="#contact" class="text-white hover:text-orange-500 transition-colors">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white" id="mobileMenuBtn">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="hidden md:hidden bg-white/95 backdrop-blur-lg" id="mobileMenu">
+            <div class="px-4 py-6 space-y-4">
+                <a href="#accueil" class="block text-gray-800 hover:text-blue-600 font-medium">Accueil</a>
+                <a href="#profil" class="block text-gray-800 hover:text-blue-600 font-medium">Profil</a>
+                <a href="#projets" class="block text-gray-800 hover:text-blue-600 font-medium">Projets</a>
+                <a href="#services" class="block text-gray-800 hover:text-blue-600 font-medium">Services</a>
+                <a href="#contact" class="block text-gray-800 hover:text-blue-600 font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="accueil" class="relative h-screen overflow-hidden">
+        <!-- Hero Slides -->
+        <div class="hero-slide active">
+            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12" alt="Forage" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-black/60"></div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5" alt="Pieux" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-black/60"></div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" alt="Engins" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-black/60"></div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952" alt="Chantier" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-black/60"></div>
+        </div>
+        <div class="hero-slide">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf" alt="Équipe" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-900/80 to-black/60"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 h-full flex items-center justify-center">
+            <div class="text-center text-white px-4">
+                <h1 class="font-montserrat font-black text-6xl md:text-7xl mb-6 hero-title">
+                    FORASOL MAROC
+                </h1>
+                <p class="font-montserrat text-2xl md:text-3xl mb-8 hero-subtitle">
+                    Leader National Forage & Fondations Spéciales
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center mb-12 hero-stats">
+                    <span class="text-lg">500+ Forages</span>
+                    <span class="text-lg">•</span>
+                    <span class="text-lg">300 000 m² Fondations</span>
+                    <span class="text-lg">•</span>
+                    <span class="text-lg">25 Ans Expérience</span>
+                </div>
+                <div class="flex flex-col md:flex-row gap-4 justify-center hero-ctas">
+                    <a href="#projets" class="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition-all transform hover:scale-105">
+                        Nos Projets
+                    </a>
+                    <a href="#contact" class="glass-morphism hover:bg-white/20 text-white px-8 py-4 rounded-full font-semibold transition-all transform hover:scale-105">
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slider Dots -->
+        <div class="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex space-x-2" id="sliderDots">
+            <button class="w-3 h-3 bg-white rounded-full opacity-100 transition-opacity" data-slide="0"></button>
+            <button class="w-3 h-3 bg-white/50 rounded-full transition-opacity" data-slide="1"></button>
+            <button class="w-3 h-3 bg-white/50 rounded-full transition-opacity" data-slide="2"></button>
+            <button class="w-3 h-3 bg-white/50 rounded-full transition-opacity" data-slide="3"></button>
+            <button class="w-3 h-3 bg-white/50 rounded-full transition-opacity" data-slide="4"></button>
+        </div>
+        
+        <!-- Scroll Arrow -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 bounce-arrow">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+    
+    <!-- Stats Section -->
+    <section id="stats" class="bg-white py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="font-montserrat font-bold text-5xl text-center mb-16">Nos Chiffres Clés</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="523">0</div>
+                    <div class="text-xl text-gray-600">Forages Réalisés</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="312000">0</div>
+                    <div class="text-xl text-gray-600">m² Fondations</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="25">0</div>
+                    <div class="text-xl text-gray-600">Années Expérience</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="85">0</div>
+                    <div class="text-xl text-gray-600">Collaborateurs</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="156">0</div>
+                    <div class="text-xl text-gray-600">Projets Nationaux</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2 counter" data-target="98">0</div>
+                    <div class="text-xl text-gray-600">Satisfaction Clients</div>
+                </div>
+            </div>
+            
+            <!-- Chart -->
+            <div class="max-w-md mx-auto">
+                <canvas id="activitiesChart"></canvas>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Profil Entreprise -->
+    <section id="profil" class="bg-gradient-to-b from-gray-900 to-black py-24">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-white">
+                    <h2 class="font-montserrat font-bold text-4xl md:text-5xl mb-8">FORASOL MAROC</h2>
+                    <p class="text-lg mb-6 leading-relaxed">
+                        FORASOL MAROC est un des leaders nationaux dans les domaines des travaux de forage, pompage et réhabilitation, des fondations spéciales et de l'investigation et du traitement des sols. Son siège social, situé à Casablanca (Z.I. Sidi Maarouf), dispose d'une surface utile de 3300 m² comprenant des bureaux administratifs et techniques, des ateliers couverts sur une surface de 700 m² ainsi qu'une zone logistique et de stockage de 2000 m².
+                    </p>
+                    <p class="text-lg mb-8 leading-relaxed">
+                        Entreprise indépendante présente sur l'ensemble du territoire national, son savoir-faire est reconnu à toutes les étapes des projets de travaux spéciaux du sol et du sous-sol. Nos collaborateurs (ingénieurs civils, hydrogéologues, techniciens spécialisés et conducteurs de travaux expérimentés) mettent en œuvre des solutions performantes et innovantes pour réaliser les infrastructures des ouvrages qui améliorent le cadre de vie de chacun : aménagements hydrauliques, infrastructures de transport, fondations d'immeubles, etc.
+                    </p>
+                    
+                    <!-- Key Features -->
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-orange-500 text-xl"></i>
+                            <span class="text-lg"><strong>Siège:</strong> Casablanca Z.I. Sidi Maarouf (3300m² total)</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-warehouse text-orange-500 text-xl"></i>
+                            <span class="text-lg"><strong>Ateliers:</strong> 700m² couverts</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-boxes text-orange-500 text-xl"></i>
+                            <span class="text-lg"><strong>Stockage:</strong> 2000m² logistique</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-users text-orange-500 text-xl"></i>
+                            <span class="text-lg"><strong>Équipe:</strong> Ingénieurs civils, hydrogéologues, techniciens</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Images & Map -->
+                <div class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12" alt="Forage" class="rounded-lg shadow-xl hover:scale-105 transition-transform duration-300 lazy-load">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5" alt="Équipement" class="rounded-lg shadow-xl hover:scale-105 transition-transform duration-300 lazy-load">
+                        </div>
+                        <div class="space-y-4 mt-8">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" alt="Engins" class="rounded-lg shadow-xl hover:scale-105 transition-transform duration-300 lazy-load">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf" alt="Équipe" class="rounded-lg shadow-xl hover:scale-105 transition-transform duration-300 lazy-load">
+                        </div>
+                    </div>
+                    
+                    <!-- Google Maps -->
+                    <div class="rounded-lg overflow-hidden shadow-xl">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3325.733!2d-7.5848!3d33.5731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDM0JzIzLjIiTiA3wrAzNScwNS4yIlc!5e0!3m2!1sen!2sma!4v1234567890"
+                            width="100%" 
+                            height="250" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            class="w-full">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projets Section -->
+    <section id="projets" class="bg-white py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="font-montserrat font-bold text-5xl text-center mb-16">Nos Projets</h2>
+            
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center mb-12 gap-4">
+                <button class="filter-btn active bg-blue-600 text-white px-6 py-3 rounded-full font-semibold transition-all" data-filter="all">
+                    Tous
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold transition-all" data-filter="forage">
+                    Forage
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold transition-all" data-filter="fondations">
+                    Fondations
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold transition-all" data-filter="sols">
+                    Sols
+                </button>
+                <button class="filter-btn bg-gray-200 text-gray-700 hover:bg-gray-300 px-6 py-3 rounded-full font-semibold transition-all" data-filter="rehab">
+                    Réhabilitation
+                </button>
+            </div>
+            
+            <!-- Projects Grid -->
+            <div class="masonry-grid" id="projectsGrid">
+                <!-- Project 1 -->
+                <div class="masonry-item project-card" data-category="forage">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12" alt="Forage Aquifère Rabat" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2025</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Forage Aquifère Rabat</h3>
+                            <p class="text-gray-600 mb-4">150 puits de 200m de profondeur pour alimentation en eau potable</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Forage</span>
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">Eau Potable</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="masonry-item project-card" data-category="fondations">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5" alt="Fondations CHU Casablanca" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2024</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Fondations CHU Casablanca</h3>
+                            <p class="text-gray-600 mb-4">Pieux CFA de 50m pour le nouveau centre hospitalier universitaire</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Fondations</span>
+                                <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm">Pieux CFA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="masonry-item project-card" data-category="sols">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" alt="Investigation Sol Marrakech" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2025</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Investigation Sol Marrakech</h3>
+                            <p class="text-gray-600 mb-4">Forages carottés et essais géotechniques pour projet immobilier</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Sols</span>
+                                <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm">Géotechnique</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 4 -->
+                <div class="masonry-item project-card" data-category="forage">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952" alt="Pompage Aquifère Agadir" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2023</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Pompage Aquifère Agadir</h3>
+                            <p class="text-gray-600 mb-4">Installation de pompage 500L/s pour irrigation agricole</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Forage</span>
+                                <span class="bg-cyan-100 text-cyan-600 px-3 py-1 rounded-full text-sm">Pompage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 5 -->
+                <div class="masonry-item project-card" data-category="fondations">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf" alt="Fondations Tour OFII Casa" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2025</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Fondations Tour OFII Casa</h3>
+                            <p class="text-gray-600 mb-4">120 pieux de 35m pour tour de bureaux de 25 étages</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Fondations</span>
+                                <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-sm">Tour</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 6 -->
+                <div class="masonry-item project-card" data-category="rehab">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5" alt="Réhab Puits Tanger" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2024</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Réhab Puits Tanger</h3>
+                            <p class="text-gray-600 mb-4">Curage et réhabilitation de 50 puits pour zone industrielle</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Réhabilitation</span>
+                                <span class="bg-orange-100 text-orange-600 px-3 py-1 rounded-full text-sm">Curage</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Projects -->
+                <div class="masonry-item project-card" data-category="sols">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" alt="Traitement Sol Fès" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2024</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Traitement Sol Fès</h3>
+                            <p class="text-gray-600 mb-4">Amélioration de sol par injection pour zone commerciale</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Sols</span>
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">Injection</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="masonry-item project-card" data-category="forage">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12" alt="Forage Ouarzazate" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2023</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Forage Ouarzazate</h3>
+                            <p class="text-gray-600 mb-4">80 puits pour projet solaire de 500MW</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Forage</span>
+                                <span class="bg-yellow-100 text-yellow-600 px-3 py-1 rounded-full text-sm">Solaire</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="masonry-item project-card" data-category="fondations">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5" alt="Fondations Pont Rabat" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2024</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Fondations Pont Rabat</h3>
+                            <p class="text-gray-600 mb-4">Pieux de 60m pour pont sur fleuves</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Fondations</span>
+                                <span class="bg-gray-100 text-gray-600 px-3 py-1 rounded-full text-sm">Pont</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="masonry-item project-card" data-category="rehab">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf" alt="Réhab Station El Jadida" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2023</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Réhab Station El Jadida</h3>
+                            <p class="text-gray-600 mb-4">Réhabilitation complète de station de pompage</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Réhabilitation</span>
+                                <span class="bg-cyan-100 text-cyan-600 px-3 py-1 rounded-full text-sm">Station</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="masonry-item project-card" data-category="sols">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd" alt="Essais Sol Taza" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2025</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Essais Sol Taza</h3>
+                            <p class="text-gray-600 mb-4">Campagne d'essais géotechniques pour autoroute</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Sols</span>
+                                <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm">Autoroute</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="masonry-item project-card" data-category="forage">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                        <div class="h-80 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1581092795360-fd1ca04f0952" alt="Forage Béni Mellal" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-6">
+                            <span class="inline-block bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-semibold mb-3">2024</span>
+                            <h3 class="font-montserrat font-bold text-xl mb-2">Forage Béni Mellal</h3>
+                            <p class="text-gray-600 mb-4">120 puits pour irrigation agricole moderne</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm">Forage</span>
+                                <span class="bg-green-100 text-green-600 px-3 py-1 rounded-full text-sm">Agriculture</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="bg-gradient-to-br from-blue-50 to-orange-50 py-24">
+        <div class="container mx-auto px-4">
+            <h2 class="font-montserrat font-bold text-5xl text-center mb-8">Nos Services</h2>
+            <p class="text-center text-gray-600 max-w-3xl mx-auto mb-16 text-lg">
+                FORASOL MAROC propose des solutions complètes et innovantes pour tous vos projets de travaux spéciaux du sol et du sous-sol.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="glass-morphism bg-white/80 backdrop-blur-lg rounded-xl p-8 text-center hover:scale-105 transition-all duration-300 hover:ring-4 hover:ring-blue-500/50 hover:shadow-2xl float-animation group">
+                    <div class="text-blue-600 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-tint text-6xl"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold text-xl mb-4">FORAGE & POMPAGE</h3>
+                    <p class="text-gray-600 mb-6">Réalisation de forages d'eau, installations de pompage et équipements hydrauliques pour tous types de projets.</p>
+                    <ul class="text-left text-sm text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Forages d'eau potable</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Pompes et équipements</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Maintenance et réparation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Études hydrogéologiques</li>
+                    </ul>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-arrow-right mr-2"></i>En savoir plus
+                    </button>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="glass-morphism bg-white/80 backdrop-blur-lg rounded-xl p-8 text-center hover:scale-105 transition-all duration-300 hover:ring-4 hover:ring-blue-500/50 hover:shadow-2xl float-animation group" style="animation-delay: 0.2s;">
+                    <div class="text-blue-600 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-building text-6xl"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold text-xl mb-4">FONDATIONS SPÉCIALES</h3>
+                    <p class="text-gray-600 mb-6">Solutions expertes pour fondations de bâtiments, ouvrages d'art et structures complexes.</p>
+                    <ul class="text-left text-sm text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Pieux CFA et battus</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Parois moulées</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Ancrages et tirants</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Micro-pieux et jet grouting</li>
+                    </ul>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-arrow-right mr-2"></i>En savoir plus
+                    </button>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="glass-morphism bg-white/80 backdrop-blur-lg rounded-xl p-8 text-center hover:scale-105 transition-all duration-300 hover:ring-4 hover:ring-blue-500/50 hover:shadow-2xl float-animation group" style="animation-delay: 0.4s;">
+                    <div class="text-blue-600 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-mountain text-6xl"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold text-xl mb-4">INVESTIGATION SOLS</h3>
+                    <p class="text-gray-600 mb-6">Études géotechniques complètes et essais de sol pour sécuriser vos projets de construction.</p>
+                    <ul class="text-left text-sm text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Forages carottés</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Essais géotechniques</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Études de sol</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Essais de perméabilité</li>
+                    </ul>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-arrow-right mr-2"></i>En savoir plus
+                    </button>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="glass-morphism bg-white/80 backdrop-blur-lg rounded-xl p-8 text-center hover:scale-105 transition-all duration-300 hover:ring-4 hover:ring-blue-500/50 hover:shadow-2xl float-animation group" style="animation-delay: 0.6s;">
+                    <div class="text-blue-600 mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-tools text-6xl"></i>
+                    </div>
+                    <h3 class="font-montserrat font-bold text-xl mb-4">RÉHABILITATION</h3>
+                    <p class="text-gray-600 mb-6">Réparation et modernisation d'ouvrages existants, curage et réhabilitation de puits.</p>
+                    <ul class="text-left text-sm text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Curage de puits</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Réparation d'équipements</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Modernisation</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i>Renforcement structures</li>
+                    </ul>
+                    <button class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm hover:bg-blue-700 transition-colors">
+                        <i class="fas fa-arrow-right mr-2"></i>En savoir plus
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Additional Services Row -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <!-- Service 5 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-orange-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-hard-hat text-orange-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-montserrat font-bold text-lg">CONSEIL TECHNIQUE</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Expertise technique pour l'optimisation de vos projets et le choix des meilleures solutions.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Assistance technique</li>
+                        <li>• Optimisation projets</li>
+                        <li>• Formation équipes</li>
+                    </ul>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-green-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-leaf text-green-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-montserrat font-bold text-lg">ENVIRONNEMENT</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Solutions respectueuses de l'environnement et gestion durable des ressources.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Impact environnemental</li>
+                        <li>• Gestion durable</li>
+                        <li>• Normes écologiques</li>
+                    </ul>
+                </div>
+                
+                <!-- Service 7 -->
+                <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-2">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                            <i class="fas fa-cogs text-blue-600 text-2xl"></i>
+                        </div>
+                        <h4 class="font-montserrat font-bold text-lg">MAINTENANCE</h4>
+                    </div>
+                    <p class="text-gray-600 mb-4">Contrats de maintenance préventive et curative pour tous vos équipements.</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Maintenance préventive</li>
+                        <li>• Dépannage 24/7</li>
+                        <li>• Pièces détachées</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- CTA Section -->
+            <div class="text-center mt-16">
+                <div class="bg-gradient-to-r from-blue-600 to-orange-600 rounded-2xl p-8 text-white max-w-4xl mx-auto">
+                    <h3 class="font-montserrat font-bold text-3xl mb-4">Besoin d'un devis personnalisé ?</h3>
+                    <p class="text-lg mb-6 opacity-90">Notre équipe d'experts est à votre disposition pour étudier votre projet et vous proposer la meilleure solution.</p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <a href="#contact" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all transform hover:scale-105">
+                            <i class="fas fa-phone mr-2"></i>Contacter un expert
+                        </a>
+                        <a href="#projets" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all transform hover:scale-105">
+                            <i class="fas fa-briefcase mr-2"></i>Voir nos projets
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="bg-gradient-to-r from-blue-900 to-gray-900 py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="font-montserrat font-bold text-5xl text-center text-white mb-8">Contactez votre partenaire BTP</h2>
+                
+                <!-- Contact Info -->
+                <div class="text-center text-white mb-12">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-center space-x-3">
+                            <i class="fas fa-map-marker-alt text-orange-500 text-xl"></i>
+                            <span>Z.I. Sidi Maarouf, Casablanca, Maroc</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-3">
+                            <i class="fas fa-phone text-orange-500 text-xl"></i>
+                            <span>+212 522 34 56 78</span>
+                        </div>
+                        <div class="flex items-center justify-center space-x-3">
+                            <i class="fas fa-envelope text-orange-500 text-xl"></i>
+                            <span>contact@forasol.ma</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <form id="contactForm" class="glass-morphism bg-white/10 backdrop-blur-lg rounded-xl p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-white mb-2" for="nom">Nom Complet *</label>
+                            <input type="text" id="nom" name="nom" required class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:border-orange-500 focus:outline-none transition-colors" placeholder="Votre nom">
+                            <span class="text-red-400 text-sm hidden" id="nomError">Veuillez entrer votre nom</span>
+                        </div>
+                        <div>
+                            <label class="block text-white mb-2" for="email">Email *</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:border-orange-500 focus:outline-none transition-colors" placeholder="votre@email.com">
+                            <span class="text-red-400 text-sm hidden" id="emailError">Veuillez entrer un email valide</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-white mb-2" for="telephone">Téléphone *</label>
+                            <input type="tel" id="telephone" name="telephone" required class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:border-orange-500 focus:outline-none transition-colors" placeholder="+212 6XX XXX XXX">
+                            <span class="text-red-400 text-sm hidden" id="telephoneError">Veuillez entrer votre téléphone</span>
+                        </div>
+                        <div>
+                            <label class="block text-white mb-2" for="typeProjet">Type de Projet *</label>
+                            <select id="typeProjet" name="typeProjet" required class="w-full px-4 py-3 rounded-lg bg-white/20 text-white border border-white/30 focus:border-orange-500 focus:outline-none transition-colors">
+                                <option value="">Sélectionnez un type</option>
+                                <option value="forage">Forage & Pompage</option>
+                                <option value="fondations">Fondations Spéciales</option>
+                                <option value="sols">Investigation Sols</option>
+                                <option value="rehab">Réhabilitation</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                            <span class="text-red-400 text-sm hidden" id="typeProjetError">Veuillez sélectionner un type</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-white mb-2" for="message">Message *</label>
+                        <textarea id="message" name="message" rows="6" required class="w-full px-4 py-3 rounded-lg bg-white/20 text-white placeholder-white/70 border border-white/30 focus:border-orange-500 focus:outline-none transition-colors resize-none" placeholder="Décrivez votre projet en détail..."></textarea>
+                        <span class="text-red-400 text-sm hidden" id="messageError">Veuillez entrer votre message</span>
+                    </div>
+                    
+                    <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+                        <span id="btnText">Demander Devis</span>
+                        <i class="fas fa-spinner fa-spin ml-2 hidden" id="btnSpinner"></i>
+                    </button>
+                    
+                    <div id="successMessage" class="hidden mt-4 p-4 bg-green-500/20 border border-green-500 rounded-lg text-white text-center">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Votre demande a été envoyée avec succès! Nous vous contacterons dans les plus brefs délais.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <img src="capture_140.png" alt="FORASOL MAROC Logo" class="h-12 w-auto">
+                    <span class="font-montserrat font-bold text-xl text-white">FORASOL MAROC</span>
+                </div>
+                <p class="text-gray-400 mb-6">&copy; 2024 FORASOL MAROC. Tous droits réservés.</p>
+                <div class="flex justify-center space-x-6 mb-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                    <a href="https://www.forasol.ma" target="_blank" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fas fa-globe text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    <a href="https://www.forasol.ma" target="_blank" class="hover:text-white transition-colors">www.forasol.ma</a> | 
+                    Leader National en Forage & Fondations Spéciales
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-blue-600 text-white p-4 rounded-full shadow-lg hidden hover:bg-blue-700 transition-all transform hover:scale-110">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <script>
+        // GSAP Registration
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // Global Variables
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('#sliderDots button');
+        const totalSlides = slides.length;
+        
+        // Hero Slider
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('opacity-100'));
+            dots.forEach(dot => dot.classList.add('opacity-50'));
+            
+            slides[index].classList.add('active');
+            dots[index].classList.remove('opacity-50');
+            dots[index].classList.add('opacity-100');
+            currentSlide = index;
+        }
+        
+        function nextSlide() {
+            showSlide((currentSlide + 1) % totalSlides);
+        }
+        
+        // Auto-play slider
+        setInterval(nextSlide, 5000);
+        
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+        
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Scroll Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.height = scrollPercent + '%';
+            
+            // Back to top button
+            const backToTop = document.getElementById('backToTop');
+            if (scrollTop > 2000) {
+                backToTop.classList.remove('hidden');
+            } else {
+                backToTop.classList.add('hidden');
+            }
+        });
+        
+        // Back to top
+        document.getElementById('backToTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // GSAP Animations
+        gsap.from('.hero-title', { opacity: 0, scale: 0.8, duration: 1, delay: 0.5 });
+        gsap.from('.hero-subtitle', { opacity: 0, scale: 0.8, duration: 1, delay: 0.7 });
+        gsap.from('.hero-stats', { opacity: 0, y: 30, duration: 1, delay: 0.9 });
+        gsap.from('.hero-ctas', { opacity: 0, y: 30, duration: 1, delay: 1.1 });
+        
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = parseInt(counter.getAttribute('data-target'));
+                    const duration = 2000;
+                    const increment = target / (duration / 16);
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.textContent = Math.floor(current).toLocaleString();
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.textContent = target.toLocaleString();
+                        }
+                    };
+                    
+                    updateCounter();
+                    counterObserver.unobserve(counter);
+                }
+            });
+        });
+        
+        counters.forEach(counter => counterObserver.observe(counter));
+        
+        // Chart.js
+        const ctx = document.getElementById('activitiesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Forage', 'Fondations', 'Sols', 'Réhabilitation'],
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: [
+                        '#1E3A8A',
+                        '#F59E0B', 
+                        '#10B981',
+                        '#EF4444'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            padding: 20,
+                            font: { size: 14 }
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Répartition Activités',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                }
+            }
+        });
+        
+        // Project Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                
+                // Update active button
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                btn.classList.add('bg-blue-600', 'text-white');
+                
+                // Filter projects
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        gsap.from(card, { opacity: 0, y: 30, duration: 0.5, stagger: 0.1 });
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Form Validation
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const successMessage = document.getElementById('successMessage');
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function validatePhone(phone) {
+            const re = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/;
+            return re.test(phone);
+        }
+        
+        function showError(fieldId, show = true) {
+            const errorElement = document.getElementById(fieldId + 'Error');
+            const field = document.getElementById(fieldId);
+            if (show) {
+                errorElement.classList.remove('hidden');
+                field.classList.add('border-red-500');
+                gsap.from(field, { x: -10, duration: 0.1, repeat: 5, yoyo: true });
+            } else {
+                errorElement.classList.add('hidden');
+                field.classList.remove('border-red-500');
+            }
+        }
+        
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Reset errors
+            ['nom', 'email', 'telephone', 'typeProjet', 'message'].forEach(field => showError(field, false));
+            
+            // Get form values
+            const nom = document.getElementById('nom').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telephone = document.getElementById('telephone').value.trim();
+            const typeProjet = document.getElementById('typeProjet').value;
+            const message = document.getElementById('message').value.trim();
+            
+            let isValid = true;
+            
+            // Validate fields
+            if (!nom) {
+                showError('nom');
+                isValid = false;
+            }
+            
+            if (!email || !validateEmail(email)) {
+                showError('email');
+                isValid = false;
+            }
+            
+            if (!telephone || !validatePhone(telephone)) {
+                showError('telephone');
+                isValid = false;
+            }
+            
+            if (!typeProjet) {
+                showError('typeProjet');
+                isValid = false;
+            }
+            
+            if (!message) {
+                showError('message');
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            // Show loading state
+            btnText.textContent = 'Envoi en cours...';
+            btnSpinner.classList.remove('hidden');
+            submitBtn.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                console.log('Form submitted:', { nom, email, telephone, typeProjet, message });
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Show success message
+                btnText.textContent = 'Demander Devis';
+                btnSpinner.classList.add('hidden');
+                submitBtn.disabled = false;
+                successMessage.classList.remove('hidden');
+                
+                gsap.from(successMessage, { 
+                    opacity: 0, 
+                    scale: 0.8, 
+                    duration: 0.5,
+                    onComplete: () => {
+                        setTimeout(() => {
+                            successMessage.classList.add('hidden');
+                        }, 5000);
+                    }
+                });
+            }, 2000);
+        });
+        
+        // Real-time validation
+        document.getElementById('email').addEventListener('blur', function() {
+            if (this.value && !validateEmail(this.value)) {
+                showError('email');
+            } else {
+                showError('email', false);
+            }
+        });
+        
+        document.getElementById('telephone').addEventListener('blur', function() {
+            if (this.value && !validatePhone(this.value)) {
+                showError('telephone');
+            } else {
+                showError('telephone', false);
+            }
+        });
+        
+        // GSAP ScrollTrigger Animations
+        gsap.from('#profil .text-white > *', {
+            scrollTrigger: {
+                trigger: '#profil',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            stagger: 0.3
+        });
+        
+        gsap.from('#profil .grid img', {
+            scrollTrigger: {
+                trigger: '#profil',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            scale: 0.8,
+            duration: 1,
+            stagger: 0.2
+        });
+        
+        gsap.from('#projets h2', {
+            scrollTrigger: {
+                trigger: '#projets',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            y: 30,
+            duration: 1
+        });
+        
+        gsap.from('.filter-btn', {
+            scrollTrigger: {
+                trigger: '#projets',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            y: 20,
+            duration: 0.8,
+            stagger: 0.1
+        });
+        
+        gsap.from('.project-card', {
+            scrollTrigger: {
+                trigger: '#projets',
+                start: 'top 60%'
+            },
+            opacity: 0,
+            y: 50,
+            duration: 0.8,
+            stagger: 0.1
+        });
+        
+        gsap.from('#services h2', {
+            scrollTrigger: {
+                trigger: '#services',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            y: 30,
+            duration: 1
+        });
+        
+        gsap.from('#services .glass-morphism', {
+            scrollTrigger: {
+                trigger: '#services',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            stagger: 0.2
+        });
+        
+        gsap.from('#services .bg-white', {
+            scrollTrigger: {
+                trigger: '#services',
+                start: 'top 60%'
+            },
+            opacity: 0,
+            y: 30,
+            duration: 0.8,
+            stagger: 0.1,
+            delay: 0.3
+        });
+        
+        gsap.from('#services .bg-gradient-to-r', {
+            scrollTrigger: {
+                trigger: '#services',
+                start: 'top 50%'
+            },
+            opacity: 0,
+            scale: 0.9,
+            duration: 1,
+            delay: 0.6
+        });
+        
+        // Service buttons interactions
+        document.querySelectorAll('#services button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const serviceName = this.closest('.glass-morphism').querySelector('h3').textContent;
+                console.log(`Service demandé: ${serviceName}`);
+                
+                // Add ripple effect
+                const ripple = document.createElement('span');
+                ripple.classList.add('absolute', 'bg-white/30', 'rounded-full', 'animate-ping');
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+                
+                // Scroll to contact
+                setTimeout(() => {
+                    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+                    // Pre-fill the project type in contact form
+                    const typeSelect = document.getElementById('typeProjet');
+                    if (serviceName.includes('FORAGE')) {
+                        typeSelect.value = 'forage';
+                    } else if (serviceName.includes('FONDATIONS')) {
+                        typeSelect.value = 'fondations';
+                    } else if (serviceName.includes('INVESTIGATION')) {
+                        typeSelect.value = 'sols';
+                    } else if (serviceName.includes('RÉHABILITATION')) {
+                        typeSelect.value = 'rehab';
+                    }
+                }, 300);
+            });
+        });
+        
+        // Service cards hover effects
+        document.querySelectorAll('#services .glass-morphism').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                gsap.to(this.querySelector('.fa-tint, .fa-building, .fa-mountain, .fa-tools'), {
+                    rotation: 360,
+                    duration: 0.6,
+                    ease: "power2.inOut"
+                });
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                gsap.to(this.querySelector('.fa-tint, .fa-building, .fa-mountain, .fa-tools'), {
+                    rotation: 0,
+                    duration: 0.6,
+                    ease: "power2.inOut"
+                });
+            });
+        });
+        
+        gsap.from('#contact h2', {
+            scrollTrigger: {
+                trigger: '#contact',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            y: 30,
+            duration: 1
+        });
+        
+        gsap.from('#contactForm', {
+            scrollTrigger: {
+                trigger: '#contact',
+                start: 'top 70%'
+            },
+            opacity: 0,
+            y: 50,
+            duration: 1
+        });
+        
+        // Lazy Loading Images
+        const lazyImages = document.querySelectorAll('.lazy-load');
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.style.opacity = '0';
+                    img.onload = () => {
+                        gsap.to(img, { opacity: 1, duration: 0.5 });
+                    };
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        lazyImages.forEach(img => imageObserver.observe(img));
+        
+        // Keyboard navigation for slider
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                showSlide((currentSlide - 1 + totalSlides) % totalSlides);
+            } else if (e.key === 'ArrowRight') {
+                showSlide((currentSlide + 1) % totalSlides);
+            }
+        });
+        
+        // Accessibility: ARIA labels
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.setAttribute('aria-label', `Filtrer les projets: ${btn.textContent}`);
+        });
+        
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.setAttribute('tabindex', '0');
+            card.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    card.click();
+                }
+            });
+        });
+        
+        console.log('FORASOL MAROC - Site web chargé avec succès!');
+    </script>
+</body>
+</html>
